@@ -15,6 +15,8 @@ namespace manytomany.Data
 
         public DbSet<Ticket> Tickets { get; set; }
 
+        public DbSet<WaitPoint> WaitPoints { get; set; }
+
         protected override void OnConfiguring(DbContextOptionsBuilder options)
         {
             options.UseSqlServer("Server=(localdb)\\MSSQLLocalDB;Database=TrainDb;Trusted_Connection=True;");

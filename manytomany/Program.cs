@@ -10,59 +10,65 @@ namespace manytomany
         {
             AppDbContext db = new AppDbContext();
 
-
             while (true)
             {
-                Console.WriteLine("---- TRAIN TICKET SYSTEM ----");
                 Console.WriteLine();
+                Console.WriteLine("---- TRAIN SYSTEM ----");
+                Console.WriteLine("1 - Add city");
+                Console.WriteLine("2 - Show cities");
+                Console.WriteLine("0 - Exit");
 
-                var travels = db.Travels.ToList();
-
-                foreach (var t in travels)
-                {
-                    Console.WriteLine(t.Id + " - " + t.FromCity + " -> " + t.ToCity + " " + t.Time);
-                }
-
-                Console.WriteLine();
-                Console.WriteLine("Traveli sec");
+                Console.Write("Choice: ");
 
                 string input = Console.ReadLine();
 
-                if (input == "0")
-                    break;
-
-                int id = int.Parse(input);
-
-                var travel = db.Travels.FirstOrDefault(x => x.Id == id);
-
-                if (travel != null)
+                if (input == "1")
                 {
-                    Console.WriteLine();
-                    Console.WriteLine("Travel infos");
-                    Console.WriteLine("From: " + travel.FromCity);
-                    Console.WriteLine("To: " + travel.ToCity);
-                    Console.WriteLine("Time: " + travel.Time);
-                    Console.WriteLine("Train: " + travel.Train);
-                    Console.WriteLine("Driver: " + travel.Driver);
+                    Console.Write("City name: ");
 
-                    Console.WriteLine();
-                    Console.WriteLine("1 - Show tickets");
-                    Console.WriteLine("0 - Back");
+                    string name = Console.ReadLine();
 
-                    string ch = Console.ReadLine();
-
-                    if (ch == "1")
+                    if (string.IsNullOrWhiteSpace(name))
                     {
-                        var tickets = db.Tickets.Where(x => x.TravelId == travel.Id).ToList();
+                        Console.WriteLine("Name cannot be empty");
+                        continue;
+                    }
 
-                        foreach (var t in tickets)
+                    City city = new City();
+                    city.Name = name;
+
+                    db.Cities.Add(city);
+                    db.SaveChanges();
+
+                    Console.WriteLine("City added");
+                }
+
+                else if (input == "2")
+                {
+                    var cities = db.Cities.ToList();
+
+                    if (cities.Count == 0)
+                    {
+                        Console.WriteLine("No cities yet");
+                    }
+                    else
+                    {
+                        foreach (var c in cities)
                         {
-                            Console.WriteLine("Ticket price: " + t.Price);
+                            Console.WriteLine(c.Id + " " + c.Name);
                         }
                     }
                 }
 
-                Console.WriteLine();
+                else if (input == "0")
+                {
+                    break;
+                }
+
+                else
+                {
+                    Console.WriteLine("Wrong choice");
+                }
             }
         }
     }
